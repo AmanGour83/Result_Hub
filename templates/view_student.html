@@ -1,0 +1,32 @@
+<!-- templates/view_student.html -->
+{% extends "base.html" %}
+{% block title %}{{ student.name }} - ResultHub{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card glass p-3">
+      <h4>{{ student.name }} <small class="text-muted"> (Roll: {{ student.roll }})</small></h4>
+      <p class="mb-1">Average: <strong>{{ "%.2f"|format(student.average()) }}</strong></p>
+
+      <h6 class="mt-3">Grades</h6>
+      {% if student.grades %}
+      <table class="table">
+        <thead><tr><th>Subject</th><th>Grade</th></tr></thead>
+        <tbody>
+          {% for s,g in student.grades.items() %}
+          <tr><td>{{ s }}</td><td>{{ g }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-muted">No grades recorded yet for this student.</p>
+      {% endif %}
+
+      <div class="mt-3">
+        <a class="btn btn-sm btn-primary" href="{{ url_for('add_grade') }}">Add / Update Grade</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('index') }}">Back to list</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

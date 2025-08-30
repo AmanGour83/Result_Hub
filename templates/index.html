@@ -1,0 +1,49 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block title %}Home - ResultHub{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card glass p-3">
+      <h4 class="card-title">Students</h4>
+      {% if students %}
+      <table class="table table-hover mt-3">
+        <thead>
+          <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td>{{ s.roll }}</td>
+            <td>{{ s.name }}</td>
+            <td>
+              <a class="btn btn-sm btn-primary" href="{{ url_for('view_student', roll=s.roll) }}">View</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('add_grade') }}">Add Grade</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-muted">No students yet. Add your first student.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card glass p-3">
+      <h5 style="color: #000;">Quick Actions</h5>
+      <div class="d-grid gap-2 mt-3">
+        <a href="{{ url_for('add_student') }}" class="btn btn-success">Add Student</a>
+        <a href="{{ url_for('add_grade') }}" class="btn btn-warning">Add Grade</a>
+        <a href="{{ url_for('class_report') }}" class="btn btn-info">Class Report</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
